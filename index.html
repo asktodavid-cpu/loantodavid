@@ -70,6 +70,13 @@
         .btn-gold { display: inline-block; background: #ffcc00; color: #002244; padding: 16px 32px; border-radius: 6px; font-weight: bold; text-decoration: none; }
         .btn-gold:hover { background: #ffd633; }
         @media (max-width: 600px) { .forms-list li { flex-direction: column; align-items: flex-start; gap: 4px; } }
+
+        .matrix-wrapper { background: #002244; padding: 80px 0; border-top: 1px solid #0b2b4d; }
+        .matrix-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
+        .tab { background: transparent; color: #fff; border: 1px solid #ffcc00; border-radius: 20px; padding: 8px 16px; cursor: pointer; font-size: 0.85rem; }
+        .tab.active, .tab:hover { background: #ffcc00; color: #002244; font-weight: bold; }
+        .matrix-cat { color: #ffcc00; font-size: 0.8rem; border: 1px solid #0b2b4d; border-radius: 4px; padding: 2px 8px; white-space: nowrap; margin-left: auto; }
+        #matrixList li:hover { background: #001a33; }
     </style>
 </head>
 <body>
@@ -77,6 +84,7 @@
 <nav>
     <a href="#">HOME</a>
     <a href="#services">LOAN PROGRAMS</a>
+    <a href="#matrix">PRODUCT MATRIX</a>
     <a href="#forms">FORMS</a>
     <a href="#calculator">CALCULATOR</a>
     <a href="#contact">CONTACT</a>
@@ -130,6 +138,52 @@
                 <li>Competitive terms for commercial investors.</li>
             </ul>
         </div>
+    </div>
+</div>
+
+<div class="matrix-wrapper" id="matrix">
+    <div class="container" style="padding:0;">
+        <h2 class="section-title">Product Matrix</h2>
+        <p class="forms-partner">Loan program guidelines in partnership with NMSI, Inc. (NMLS #886336)</p>
+        <div class="matrix-tabs">
+            <button class="tab active" onclick="filterMatrix('All', this)">All</button>
+            <button class="tab" onclick="filterMatrix('Fannie Mae (DU)', this)">Fannie Mae (DU)</button>
+            <button class="tab" onclick="filterMatrix('Freddie Mac (LP)', this)">Freddie Mac (LP)</button>
+            <button class="tab" onclick="filterMatrix('FHA', this)">FHA</button>
+            <button class="tab" onclick="filterMatrix('Jumbo', this)">Jumbo</button>
+            <button class="tab" onclick="filterMatrix('Portfolio', this)">Portfolio</button>
+            <button class="tab" onclick="filterMatrix('Easy Doc', this)">Easy Doc</button>
+            <button class="tab" onclick="filterMatrix('Reduced Doc', this)">Reduced Doc</button>
+            <button class="tab" onclick="filterMatrix('HELOC', this)">HELOC</button>
+            <button class="tab" onclick="filterMatrix('HELOAN', this)">HELOAN</button>
+        </div>
+        <ul class="forms-list" id="matrixList">
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/prime-conforming-du.pdf" target="_blank" rel="noopener">Prime Conforming DU</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">11/06/2023</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/prime-conforming-lp.pdf" target="_blank" rel="noopener">Prime Conforming LP</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">09/29/2025</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/prime-high-balance-du.pdf" target="_blank" rel="noopener">Prime High Balance DU</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">09/16/2021</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/prime-super-conforming-lp.pdf" target="_blank" rel="noopener">Prime Super Conforming LP</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">09/16/2021</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/fannie-mae-conforming-du.pdf" target="_blank" rel="noopener">Fannie Mae Conforming DU</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">11/06/2023</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/freddie-mac-conforming-lp.pdf" target="_blank" rel="noopener">Freddie Mac Conforming LP</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">09/16/2021</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/fannie-mae-high-balance-du.pdf" target="_blank" rel="noopener">Fannie Mae High Balance DU</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">09/16/2021</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/freddie-mac-super-conforming-lp.pdf" target="_blank" rel="noopener">Freddie Mac Super Conforming LP</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">09/16/2021</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/fannie-mae-homeready-program.pdf" target="_blank" rel="noopener">Fannie Mae HomeReady Program</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">02/02/2018</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/freddie-mac-home-possible-program.pdf" target="_blank" rel="noopener">Freddie Mac Home Possible Program</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">02/02/2018</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/fannie-mae-refinow-program.pdf" target="_blank" rel="noopener">Fannie Mae RefiNow Program</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">11/30/2023</span></li>
+            <li data-cat="Freddie Mac (LP)"><a href="matrix/freddie-mac-refipossible-program.pdf" target="_blank" rel="noopener">Freddie Mac RefiPossible Program</a><span class="matrix-cat">Freddie Mac (LP)</span><span class="form-date">11/30/2023</span></li>
+            <li data-cat="Fannie Mae (DU)"><a href="matrix/buydown-program.pdf" target="_blank" rel="noopener">Buydown Program</a><span class="matrix-cat">Fannie Mae (DU)</span><span class="form-date">09/01/2023</span></li>
+            <li data-cat="FHA"><a href="matrix/fha-program.pdf" target="_blank" rel="noopener">FHA Program</a><span class="matrix-cat">FHA</span><span class="form-date">04/21/2025</span></li>
+            <li data-cat="FHA"><a href="matrix/fha-high-balance.pdf" target="_blank" rel="noopener">FHA High Balance</a><span class="matrix-cat">FHA</span><span class="form-date">07/26/2021</span></li>
+            <li data-cat="Jumbo"><a href="matrix/jumbo-with-du.pdf" target="_blank" rel="noopener">Jumbo with DU</a><span class="matrix-cat">Jumbo</span><span class="form-date">03/13/2025</span></li>
+            <li data-cat="Jumbo"><a href="matrix/jumbo-prime.pdf" target="_blank" rel="noopener">Jumbo Prime</a><span class="matrix-cat">Jumbo</span><span class="form-date">10/18/2026</span></li>
+            <li data-cat="Portfolio"><a href="matrix/slim.pdf" target="_blank" rel="noopener">SLIM</a><span class="matrix-cat">Portfolio</span><span class="form-date">07/15/2024</span></li>
+            <li data-cat="Portfolio"><a href="matrix/dscr-program.pdf" target="_blank" rel="noopener">DSCR Program</a><span class="matrix-cat">Portfolio</span><span class="form-date">06/01/2026</span></li>
+            <li data-cat="Easy Doc"><a href="matrix/tvoe-program.pdf" target="_blank" rel="noopener">TVOE Program</a><span class="matrix-cat">Easy Doc</span><span class="form-date">08/20/2026</span></li>
+            <li data-cat="Reduced Doc"><a href="matrix/portfolio-reduced-doc.pdf" target="_blank" rel="noopener">Portfolio Reduced Doc</a><span class="matrix-cat">Reduced Doc</span><span class="form-date">08/20/2026</span></li>
+            <li data-cat="Reduced Doc"><a href="matrix/12-months-bank-statements.pdf" target="_blank" rel="noopener">12 Months Bank Statements</a><span class="matrix-cat">Reduced Doc</span><span class="form-date">06/01/2026</span></li>
+            <li data-cat="HELOC"><a href="matrix/heloc-plus-piggyback.pdf" target="_blank" rel="noopener">HELOC PLUS (Piggyback)</a><span class="matrix-cat">HELOC</span><span class="form-date">11/22/2023</span></li>
+            <li data-cat="HELOAN"><a href="matrix/full-doc-closed-end-second-stand-alone.pdf" target="_blank" rel="noopener">Full Doc Closed End Second (Stand Alone)</a><span class="matrix-cat">HELOAN</span><span class="form-date">11/13/2025</span></li>
+            <li data-cat="HELOAN"><a href="matrix/non-qm-closed-end-second-stand-alone.pdf" target="_blank" rel="noopener">NON QM Closed End Second (Stand Alone)</a><span class="matrix-cat">HELOAN</span><span class="form-date">11/13/2025</span></li>
+        </ul>
     </div>
 </div>
 
@@ -239,6 +293,13 @@
         const percent = (downAmount / price) * 100;
         document.getElementById('downPercent').value = percent.toFixed(2);
         calculateMortgage();
+    }
+    function filterMatrix(cat, btn) {
+        document.querySelectorAll('.matrix-tabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#matrixList li').forEach(li => {
+            li.style.display = (cat === 'All' || li.dataset.cat === cat) ? '' : 'none';
+        });
     }
     function filterForms() {
         const q = document.getElementById('formSearch').value.toLowerCase();
