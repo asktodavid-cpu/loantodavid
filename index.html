@@ -77,6 +77,14 @@
         .tab.active, .tab:hover { background: #ffcc00; color: #002244; font-weight: bold; }
         .matrix-cat { color: #ffcc00; font-size: 0.8rem; border: 1px solid #0b2b4d; border-radius: 4px; padding: 2px 8px; white-space: nowrap; margin-left: auto; }
         #matrixList li:hover { background: #001a33; }
+
+
+        .resources-wrapper { background: #001a33; padding: 80px 0; border-top: 1px solid #0b2b4d; }
+        .resource-tabs { display: flex; justify-content: center; margin-bottom: 40px; border-bottom: 2px solid #0b2b4d; }
+        .rtab { background: transparent; color: #ccc; border: none; border-bottom: 4px solid transparent; padding: 14px 36px; font-size: 1.15rem; font-weight: bold; cursor: pointer; margin-bottom: -2px; }
+        .rtab:hover { color: #fff; }
+        .rtab.active { color: #ffcc00; border-bottom-color: #ffcc00; }
+        #matrixList li:hover, #formsList li:hover { background: #002244; }
     </style>
 </head>
 <body>
@@ -84,8 +92,8 @@
 <nav>
     <a href="#">HOME</a>
     <a href="#services">LOAN PROGRAMS</a>
-    <a href="#matrix">PRODUCT MATRIX</a>
-    <a href="#forms">FORMS</a>
+    <a href="#resources" onclick="showResource('matrix')">PRODUCT MATRIX</a>
+    <a href="#resources" onclick="showResource('forms')">FORMS</a>
     <a href="#calculator">CALCULATOR</a>
     <a href="#contact">CONTACT</a>
 </nav>
@@ -141,9 +149,16 @@
     </div>
 </div>
 
-<div class="matrix-wrapper" id="matrix">
+<div class="resources-wrapper" id="resources">
     <div class="container" style="padding:0;">
-        <h2 class="section-title">Product Matrix</h2>
+        <h2 class="section-title">Broker Resources</h2>
+        <div class="resource-tabs">
+            <button class="rtab active" id="rtab-matrix" onclick="showResource('matrix')">Product Matrix</button>
+            <button class="rtab" id="rtab-forms" onclick="showResource('forms')">Forms</button>
+        </div>
+        <div class="resource-panel" id="panel-matrix">
+        
+        
         <p class="forms-partner">Loan program guidelines in partnership with NMSI, Inc. (NMLS #886336)</p>
         <div class="matrix-tabs">
             <button class="tab active" onclick="filterMatrix('All', this)">All</button>
@@ -185,11 +200,9 @@
             <li data-cat="HELOAN"><a href="matrix/non-qm-closed-end-second-stand-alone.pdf" target="_blank" rel="noopener">NON QM Closed End Second (Stand Alone)</a><span class="matrix-cat">HELOAN</span><span class="form-date">11/13/2025</span></li>
         </ul>
     </div>
-</div>
-
-<div class="forms-wrapper" id="forms">
-    <div class="container" style="padding:0;">
-        <h2 class="section-title">Forms</h2>
+        <div class="resource-panel" id="panel-forms" style="display:none;">
+        
+        
         <p class="forms-partner">Loan forms in partnership with NMSI, Inc. (NMLS #886336)</p>
         <input type="text" class="forms-search" id="formSearch" placeholder="Search forms..." oninput="filterForms()">
         <ul class="forms-list" id="formsList">
@@ -219,6 +232,7 @@
             <p>Please click the button below for Broker Application Forms.</p>
             <a class="btn-gold" href="forms/broker-application.pdf" target="_blank" rel="noopener">BROKER APPLICATION FORMS</a>
         </div>
+    </div>
     </div>
 </div>
 
@@ -293,6 +307,12 @@
         const percent = (downAmount / price) * 100;
         document.getElementById('downPercent').value = percent.toFixed(2);
         calculateMortgage();
+    }
+    function showResource(name) {
+        ['matrix','forms'].forEach(n => {
+            document.getElementById('panel-' + n).style.display = (n === name) ? '' : 'none';
+            document.getElementById('rtab-' + n).classList.toggle('active', n === name);
+        });
     }
     function filterMatrix(cat, btn) {
         document.querySelectorAll('.matrix-tabs .tab').forEach(b => b.classList.remove('active'));
