@@ -85,6 +85,16 @@
         .rtab:hover { color: #fff; }
         .rtab.active { color: #ffcc00; border-bottom-color: #ffcc00; }
         #matrixList li:hover, #formsList li:hover { background: #002244; }
+
+        .join-btn { display: inline-block; margin-top: 18px; background: #ffcc00; color: #002244; border: none; padding: 12px 26px; border-radius: 30px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+        .join-btn:hover { background: #ffd633; }
+        .join-btn::before { content: "\25B6"; margin-right: 8px; }
+        .video-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .video-modal.open { display: flex; }
+        .video-box { position: relative; width: min(380px, 90vw); }
+        .video-box video { width: 100%; max-height: 85vh; border-radius: 12px; background: #000; display: block; }
+        .video-close { position: absolute; top: -40px; right: 0; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; line-height: 1; }
+        .video-cta { display: block; text-align: center; margin-top: 12px; color: #ffcc00; font-weight: bold; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -95,12 +105,14 @@
     <a href="#resources" onclick="showResource('matrix')">PRODUCT MATRIX</a>
     <a href="#resources" onclick="showResource('forms')">FORMS</a>
     <a href="#calculator">CALCULATOR</a>
+    <a href="#" onclick="openVideo(); return false;">CAREERS</a>
     <a href="#contact">CONTACT</a>
 </nav>
 
 <section class="hero">
     <h1>Plus Mortgage Group, Inc.</h1>
     <p>Licensed in 26 States | Trusted Mortgage Professionals Since 1997</p>
+    <button class="join-btn" onclick="openVideo()">Join Our Team as an Account Executive</button>
 </section>
 
 <div class="container">
@@ -287,7 +299,24 @@
     <p>&copy; 1997-2026 Plus Mortgage Group, Inc. All rights reserved.</p>
 </footer>
 
+<div class="video-modal" id="videoModal" onclick="if(event.target===this) closeVideo()">
+    <div class="video-box">
+        <button class="video-close" onclick="closeVideo()" aria-label="Close">&times;</button>
+        <video id="joinVideo" src="video/join-plus-mortgage-group.mp4" poster="video/join-poster.jpg" controls playsinline preload="none"></video>
+        <a class="video-cta" href="#contact" onclick="closeVideo()">Interested? Contact us &rarr;</a>
+    </div>
+</div>
+
 <script>
+    function openVideo() {
+        document.getElementById('videoModal').classList.add('open');
+        const v = document.getElementById('joinVideo'); v.currentTime = 0; v.play().catch(() => {});
+    }
+    function closeVideo() {
+        const v = document.getElementById('joinVideo'); v.pause();
+        document.getElementById('videoModal').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
     function updateByPercent() {
         const price = document.getElementById('purchasePrice').value;
         const percent = document.getElementById('downPercent').value;
